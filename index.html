@@ -1,238 +1,435 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA Health & Specialist Clinic | Modern Outpatient Medical Care</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURA Health & Medical Suites | OpenDesign Healthcare System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              DEFAULT: '#163326',
-              dark: '#0E2219',
-              light: '#EAF0EC',
-              subtle: '#F3F6F4',
-              border: '#D7E2DB'
-            },
-            terracotta: {
-              DEFAULT: '#9E472A',
-              hover: '#873B21',
-              light: '#FBF2EE'
-            },
-            parchment: '#FAF7F2',
-            card: '#FFFFFF',
-            ink: '#141816',
-            muted: '#5F6863',
-            line: '#EAE6DE'
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
+    /* ───────────────────────────────────────────────────────────
+     * OpenDesign Token Architecture
+     * Bindings: design-systems/warm-editorial + design-systems/cal
+     * ─────────────────────────────────────────────────────────── */
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EDE2;
+      --fg: #1B1815;
+      --fg-2: #3E3630;
+      --muted: #786C62;
+      --meta: #964724;
+      
+      --border: rgba(45, 36, 28, 0.10);
+      --border-soft: rgba(45, 36, 28, 0.05);
+
+      --accent: #1A382B;          /* British Racing Green / Clinical Forest */
+      --accent-on: #FFFFFF;
+      --accent-warm: #964724;     /* Terracotta accent for urgent/callouts */
+
+      --success: #2E7D47;
+      --warn: #C2782A;
+      --danger: #B83232;
+
+      --font-display: "Newsreader", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 16px;
+      --text-lg: 19px;
+      --text-xl: 26px;
+      --text-2xl: 38px;
+      --text-3xl: 56px;
+      --text-4xl: 76px;
+
+      --leading-body: 1.62;
+      --leading-tight: 1.08;
+      --tracking-display: -0.025em;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --section-y-desktop: 104px;
+      --section-y-tablet: 72px;
+      --section-y-phone: 48px;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --elev-flat: none;
+      --elev-ring: 0 0 0 1px var(--border);
+      --elev-card:
+        0 1px 3px rgba(35, 28, 22, 0.04),
+        0 0 0 1px var(--border);
+      --elev-raised:
+        0 20px 48px -12px rgba(35, 28, 22, 0.08),
+        0 0 0 1px var(--border);
+
+      --focus-ring: 0 0 0 3px rgba(26, 56, 43, 0.18);
+      --motion-fast: 140ms;
+      --motion-base: 220ms;
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+      --container-max: 1180px;
+      --container-gutter: 32px;
+    }
+
+    /* ─── Base Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      background-color: #FAF7F2;
-      color: #141816;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .font-serif-italic {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
+
+    /* ─── Typography Primitives ─────────────────────────────── */
+    h1, h2, h3, .font-serif {
+      font-family: var(--font-display);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-display);
+      color: var(--fg);
+      margin: 0;
     }
-    .font-display {
-      font-family: 'Instrument Serif', Georgia, serif;
-      letter-spacing: -0.015em;
+    h1 { font-size: clamp(40px, 6vw, var(--text-4xl)); font-weight: 400; }
+    h2 { font-size: clamp(30px, 4.5vw, var(--text-2xl)); font-weight: 400; }
+    h3 { font-size: var(--text-xl); font-weight: 500; }
+    .serif-italic { font-style: italic; }
+
+    p { margin: 0; }
+    .lead { font-size: var(--text-lg); color: var(--muted); font-weight: 400; line-height: 1.55; }
+    .text-muted { color: var(--muted); }
+    .text-sm { font-size: var(--text-sm); }
+    .text-xs { font-size: var(--text-xs); }
+    .eyebrow {
+      font-size: var(--text-xs);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
     }
-    .soft-shadow {
-      box-shadow: 0 10px 30px -10px rgba(20, 24, 22, 0.05), 0 2px 6px -2px rgba(20, 24, 22, 0.03);
+
+    /* ─── Layout Primitives ─────────────────────────────────── */
+    .wrap { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--container-gutter); }
+    section { padding-block: var(--section-y-desktop); }
+    .section-bordered { border-bottom: 1px solid var(--border); }
+
+    /* ─── Buttons (OpenDesign Standard) ─────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all var(--motion-fast) var(--ease-standard);
     }
-    .hover-lift {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      box-shadow: 0 2px 8px rgba(26, 56, 43, 0.18);
     }
-    .hover-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 35px -15px rgba(20, 24, 22, 0.08);
+    .btn-primary:hover { opacity: 0.90; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: var(--elev-ring);
     }
+    .btn-secondary:hover { background: var(--surface-warm); }
+    .btn-terracotta {
+      background: var(--accent-warm);
+      color: #FFFFFF;
+    }
+    .btn-terracotta:hover { opacity: 0.90; }
+
+    /* ─── Topbar ────────────────────────────────────────────── */
+    .topbar {
+      background: #11251D;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: var(--text-xs);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .topbar .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+
+    /* ─── Navigation ────────────────────────────────────────── */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 22px; font-weight: 500;
+    }
+    .logo-text { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--fg); line-height: 1; }
+    .logo-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; margin-top: 3px; }
+    nav.nav-links { display: flex; align-items: center; gap: 32px; }
+    nav.nav-links a { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; text-decoration: none; transition: color var(--motion-fast); }
+    nav.nav-links a:hover { color: var(--fg); }
+
+    /* ─── Hero Grid ─────────────────────────────────────────── */
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ─── Cal.com Booking Card ──────────────────────────────── */
+    .cal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--elev-raised);
+      overflow: hidden;
+    }
+    .cal-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cal-body { padding: 24px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+    @media (max-width: 600px) { .cal-body { grid-template-columns: 1fr; } }
+    
+    .cal-day-btn {
+      width: 100%; padding: 10px 8px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg);
+      text-align: center; cursor: pointer; transition: all var(--motion-fast);
+      font-family: var(--font-body);
+    }
+    .cal-day-btn.active {
+      background: var(--accent); color: #FFFFFF; border-color: var(--accent);
+    }
+    .cal-slot-btn {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface);
+      text-align: center; font-size: var(--text-xs); font-weight: 600;
+      color: var(--fg); cursor: pointer; transition: all var(--motion-fast);
+      margin-bottom: 8px; font-family: var(--font-body);
+    }
+    .cal-slot-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cal-slot-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+    /* ─── Doctor Cards ──────────────────────────────────────── */
+    .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    @media (max-width: 900px) { .doc-grid { grid-template-columns: 1fr; } }
+    .doc-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--elev-card);
+      overflow: hidden;
+      transition: transform var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+    }
+    .doc-card:hover { transform: translateY(-4px); box-shadow: var(--elev-raised); }
+    .doc-photo { width: 100%; height: 260px; object-fit: cover; object-position: top; }
+    .doc-content { padding: 24px; }
+
+    /* ─── Insurance Checker ─────────────────────────────────── */
+    .insurance-box {
+      background: var(--surface-warm);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--elev-card);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    @media (max-width: 800px) { .insurance-box { grid-template-columns: 1fr; padding: 28px; gap: 24px; } }
+
+    /* ─── Modals ────────────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 16, 12, 0.65);
+      backdrop-filter: blur(8px); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-sheet {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--elev-raised);
+      max-width: 540px; width: 100%; padding: 36px;
+      position: relative; animation: sheetIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes sheetIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    /* ─── Segmented Control ─────────────────────────────────── */
+    .segmented {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: var(--bg); padding: 4px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .segmented button {
+      padding: 8px 12px; border-radius: 6px; border: none; background: transparent;
+      font-size: var(--text-xs); font-weight: 600; color: var(--muted); cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .segmented button.active { background: var(--surface); color: var(--fg); box-shadow: var(--elev-ring); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-forest selection:text-white">
+<body>
 
-  <!-- Top Announcement Bar (Trust & Clinical Availability) -->
-  <aside aria-label="Announcement" class="bg-[#163326] text-emerald-100/90 text-xs py-2.5 px-4 border-b border-black/10">
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span class="font-medium text-white">Chambers Active Today:</span>
-        <span class="text-emerald-100/80">Dr. Vance (Cardiology), Dr. Rostova (Internal Med) & Dr. Keller (Ortho)</span>
+  <!-- Top Announcement Bar -->
+  <aside aria-label="Announcement" class="topbar">
+    <div class="wrap">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="status-dot"></span>
+        <span style="font-weight: 600;">Harley Street Chambers Active:</span>
+        <span style="color: rgba(255,255,255,0.75);">Suite 01 (Cardiology) & Suite 02 (Endocrine) open until 20:00</span>
       </div>
-      <div class="flex items-center gap-5 text-emerald-200/90 text-[11px] font-medium">
-        <span>Emergency Triage: +44 20 7946 0912</span>
-        <span class="text-emerald-400/30">•</span>
-        <button onclick="openModal('portalModal')" class="hover:text-white underline underline-offset-4 decoration-emerald-400/40 transition">Staff & EMR Portal</button>
-        <button onclick="openModal('portalModal')" class="hover:text-white underline underline-offset-4 decoration-emerald-400/40 transition">Patient Records</button>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <span>Direct Triage Desk: +44 20 7946 0912</span>
+        <a href="javascript:void(0)" onclick="openModal('portalModal')" style="color: #4ADE80; text-decoration: underline; font-weight: 600;">Staff EMR & Patient Portals</a>
       </div>
     </div>
   </aside>
 
-  <!-- Navigation Bar (Glassmorphic & Refined) -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#EAE6DE] transition">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-[#163326] text-emerald-50 flex items-center justify-center font-display text-2xl font-normal shadow-sm">
-          A
-        </div>
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="wrap">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">A</div>
         <div>
-          <div class="font-display text-2xl tracking-tight text-ink leading-none font-medium">AURA Health</div>
-          <div class="text-[10px] uppercase tracking-[0.18em] text-muted font-bold mt-1">Medical Suites • Harley St.</div>
+          <div class="logo-text">AURA Health</div>
+          <div class="logo-sub">Medical Suites • Harley St.</div>
         </div>
-      </a>
-
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-wider text-muted uppercase">
-        <a href="#specialties" class="hover:text-ink transition">Specialties</a>
-        <a href="#physicians" class="hover:text-ink transition">Physicians</a>
-        <a href="#insurance" class="hover:text-ink transition">Insurance Checker</a>
-        <a href="#fees" class="hover:text-ink transition">Fee Schedule</a>
-        <a href="#location" class="hover:text-ink transition">Suites & Access</a>
-      </nav>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-3">
-        <button onclick="openModal('portalModal')" class="px-4 py-2 text-xs font-semibold text-ink border border-[#D7E2DB] rounded-full hover:bg-black/[0.03] transition">
-          Portal Login
-        </button>
-        <button onclick="openModal('bookingModal')" class="px-5 py-2.5 text-xs font-semibold text-white bg-[#163326] hover:bg-[#0E2219] rounded-full shadow-sm hover-lift transition">
-          Book Appointment
-        </button>
       </div>
 
+      <nav class="nav-links" style="display: flex;">
+        <a href="#specialties">Specialties</a>
+        <a href="#physicians">Consultants</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#fees">Fee Tariff</a>
+        <a href="#location">Suites</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button onclick="openModal('portalModal')" class="btn btn-secondary" style="padding: 9px 18px; font-size: 13px;">
+          Portal Sign In
+        </button>
+        <button onclick="openModal('bookingModal')" class="btn btn-primary" style="padding: 9px 20px; font-size: 13px;">
+          Book Consultation
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section: Human, Calming & High-Converting -->
-  <section class="py-16 md:py-24 border-b border-line relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+  <!-- Hero Section with Integrated Cal.com Scheduling Suite -->
+  <section class="section-bordered" style="padding-top: 72px;">
+    <div class="wrap">
+      <div class="hero-grid">
         
-        <!-- Left Column: Value Proposition & Interactive Filter -->
-        <div class="lg:col-span-7 space-y-7">
-          
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-light border border-forest-border text-[11px] font-semibold text-forest uppercase tracking-wider">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-            Independent Outpatient Clinic • Care Quality Commission (CQC) Rated Outstanding
-          </div>
+        <!-- Left: OpenDesign Editorial Prose -->
+        <div>
+          <span class="eyebrow" style="display: inline-block; margin-bottom: 16px;">
+            Independent Outpatient Practice • GMC Registered
+          </span>
 
-          <h1 class="text-5xl md:text-6xl lg:text-[70px] font-display text-ink leading-[1.08] tracking-tight">
-            Comprehensive medical care, practiced with <span class="font-serif-italic">stillness</span> and clinical rigor.
+          <h1 style="margin-bottom: 24px;">
+            Medicine practiced with time, <span class="serif-italic">stillness</span>, and clinical authority.
           </h1>
 
-          <p class="text-lg md:text-xl text-muted font-normal leading-relaxed max-w-xl">
-            A boutique Harley Street medical facility founded on unhurried 30-minute consultations, immediate point-of-care diagnostics, and direct access to senior hospital consultants.
+          <p class="lead" style="margin-bottom: 32px; max-width: 52ch;">
+            A boutique Harley Street medical facility founded on guaranteed 30-minute unhurried consultations, direct hospital consultant access, and immediate on-site diagnostic telemetry.
           </p>
 
-          <!-- Interactive Symptom & Specialty Filter -->
-          <div class="bg-white p-4 rounded-2xl border border-line soft-shadow max-w-xl space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-ink uppercase tracking-wider text-[11px]">Quick Appointment Finder</span>
-              <span class="text-muted text-[11px]">Choose your care need:</span>
-            </div>
-            
-            <div class="flex flex-wrap gap-2 text-xs" id="symptomPills">
-              <button onclick="filterBySymptom('cardio')" class="px-3.5 py-2 rounded-lg bg-forest text-white font-medium transition" id="pill-cardio">
-                🫀 Chest Pain / Blood Pressure
-              </button>
-              <button onclick="filterBySymptom('internal')" class="px-3.5 py-2 rounded-lg bg-parchment hover:bg-stone-200 text-ink font-medium transition" id="pill-internal">
-                🩺 Fatigue / Diabetes / Thyroid
-              </button>
-              <button onclick="filterBySymptom('ortho')" class="px-3.5 py-2 rounded-lg bg-parchment hover:bg-stone-200 text-ink font-medium transition" id="pill-ortho">
-                🦴 Joint / Back / Sports Injury
-              </button>
-              <button onclick="filterBySymptom('pediatric')" class="px-3.5 py-2 rounded-lg bg-parchment hover:bg-stone-200 text-ink font-medium transition" id="pill-pediatric">
-                👶 Child Wellness & Vaccines
-              </button>
-            </div>
-
-            <!-- Dynamic Feedback Box -->
-            <div id="dynamicDoctorCard" class="mt-3 pt-3 border-t border-line flex items-center justify-between text-xs">
-              <div class="flex items-center gap-3">
-                <img id="dynDocImg" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=120&q=80" alt="Doctor" class="w-10 h-10 rounded-full object-cover border border-line">
-                <div>
-                  <div class="font-bold text-ink" id="dynDocName">Dr. Alistair Vance, FRCP</div>
-                  <div class="text-[11px] text-muted" id="dynDocSpec">Chamber 01 • Next Slot: Today 11:30 AM</div>
-                </div>
-              </div>
-              <button onclick="bookFilteredDoc()" class="px-4 py-2 bg-[#163326] text-white text-xs font-semibold rounded-lg hover:bg-black transition">
-                Reserve Slot &rarr;
-              </button>
-            </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px;">
+            <button onclick="openModal('bookingModal')" class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">
+              Reserve Immediate Chamber Slot
+            </button>
+            <a href="#physicians" class="btn btn-secondary" style="padding: 14px 24px; font-size: 15px;">
+              Consulting Physicians
+            </a>
           </div>
 
-          <!-- Proof Metrics -->
-          <div class="pt-4 grid grid-cols-3 gap-6 max-w-lg text-ink">
+          <!-- Proof Metric Ribbon -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--border); padding-top: 28px;">
             <div>
-              <div class="text-3xl font-display text-forest">30 min</div>
-              <div class="text-xs text-muted mt-0.5">Minimum Unhurried Slot</div>
+              <div style="font-family: var(--font-display); font-size: 32px; color: var(--accent);">30 min</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Standard Unhurried Slot</div>
             </div>
             <div>
-              <div class="text-3xl font-display text-forest">★ 4.9 / 5.0</div>
-              <div class="text-xs text-muted mt-0.5">Over 1,400 Patient Reviews</div>
+              <div style="font-family: var(--font-display); font-size: 32px; color: var(--accent);">★ 4.95</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">1,420 Verified Patient Reviews</div>
             </div>
             <div>
-              <div class="text-3xl font-display text-forest">Same-Day</div>
-              <div class="text-xs text-muted mt-0.5">Point-of-Care Lab Results</div>
+              <div style="font-family: var(--font-display); font-size: 32px; color: var(--accent);">&lt; 8 min</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Average Waiting Room Time</div>
             </div>
           </div>
-
         </div>
 
-        <!-- Right Column: Visual Facility Showcase & Patient Badge -->
-        <div class="lg:col-span-5 relative">
-          <div class="relative rounded-3xl overflow-hidden border border-line bg-card soft-shadow">
-            <img 
-              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" 
-              alt="AURA Medical Suites" 
-              class="w-full h-84 object-cover"
-            />
-            
-            <div class="p-6 space-y-4 bg-white">
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Outpatient Consultation Suite</div>
-                  <div class="text-base font-bold text-ink mt-0.5">Suite 04, Harley Street Medical Centre</div>
+        <!-- Right: Real-World Cal.com Scheduling Component -->
+        <div>
+          <div class="cal-card">
+            <div class="cal-header">
+              <div>
+                <div class="eyebrow" style="font-size: 10px;">Select Chamber & Time</div>
+                <h3 style="font-size: 19px; margin-top: 2px;">Dr. Alistair Vance, FRCP</h3>
+                <div class="text-xs text-muted">Preventive Cardiology • Chamber 01</div>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--success); background: #EDF7F0; padding: 4px 10px; border-radius: 999px;">
+                ● Active Today
+              </span>
+            </div>
+
+            <div class="cal-body">
+              <!-- Day Selector -->
+              <div>
+                <div class="text-xs text-muted" style="font-weight: 700; text-transform: uppercase; margin-bottom: 10px;">Available Dates</div>
+                <div style="display: grid; gap: 8px;">
+                  <button type="button" class="cal-day-btn active" id="dayBtn1" onclick="selectCalDay(1)">
+                    <div style="font-size: 11px; text-transform: uppercase;">Today</div>
+                    <div style="font-size: 16px; font-weight: 700;">Mon 1 Dec</div>
+                  </button>
+                  <button type="button" class="cal-day-btn" id="dayBtn2" onclick="selectCalDay(2)">
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--muted);">Tomorrow</div>
+                    <div style="font-size: 16px; font-weight: 700;">Tue 2 Dec</div>
+                  </button>
+                  <button type="button" class="cal-day-btn" id="dayBtn3" onclick="selectCalDay(3)">
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--muted);">Wednesday</div>
+                    <div style="font-size: 16px; font-weight: 700;">Wed 3 Dec</div>
+                  </button>
                 </div>
-                <span class="px-3 py-1 bg-emerald-50 text-emerald-800 text-[11px] font-semibold rounded-full border border-emerald-200">
-                  ● Walk-ins Welcomed
-                </span>
               </div>
 
-              <!-- Quick Schedule Grid -->
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="p-2.5 bg-parchment rounded-xl border border-line">
-                  <div class="text-muted text-[10px]">Today's Appointments</div>
-                  <div class="font-bold text-ink mt-0.5">24 Scheduled • 3 Open</div>
+              <!-- Time Slots -->
+              <div>
+                <div class="text-xs text-muted" style="font-weight: 700; text-transform: uppercase; margin-bottom: 10px;">Chamber Slots</div>
+                <div id="slotContainer">
+                  <button type="button" class="cal-slot-btn" onclick="pickSlotAndBook('10:00 AM')">10:00 AM – 10:30 AM</button>
+                  <button type="button" class="cal-slot-btn active" onclick="pickSlotAndBook('11:30 AM')">11:30 AM – 12:00 PM</button>
+                  <button type="button" class="cal-slot-btn" onclick="pickSlotAndBook('02:15 PM')">02:15 PM – 02:45 PM</button>
+                  <button type="button" class="cal-slot-btn" onclick="pickSlotAndBook('04:30 PM')">04:30 PM – 05:00 PM</button>
                 </div>
-                <div class="p-2.5 bg-parchment rounded-xl border border-line">
-                  <div class="text-muted text-[10px]">Average Waiting Time</div>
-                  <div class="font-bold text-emerald-700 mt-0.5">&lt; 8 Minutes</div>
-                </div>
-              </div>
-
-              <div class="flex gap-2 pt-1">
-                <button onclick="openModal('bookingModal')" class="w-full py-3 bg-[#163326] hover:bg-[#0E2219] text-white text-xs font-semibold rounded-xl transition shadow-sm text-center">
-                  Book Immediate Consultation
+                <button type="button" onclick="openModal('bookingModal')" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm); margin-top: 10px; font-size: 12px; padding: 10px;">
+                  Confirm This Slot &rarr;
                 </button>
               </div>
             </div>
@@ -243,287 +440,210 @@
     </div>
   </section>
 
-  <!-- Interactive Insurance Checker (High Conversion Agency Feature) -->
-  <section id="insurance" class="py-16 bg-white border-b border-line">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="bg-forest-light p-8 md:p-10 rounded-3xl border border-forest-border grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7 space-y-3">
-          <span class="text-[11px] font-bold text-forest uppercase tracking-widest">Instant Eligibility Check</span>
-          <h2 class="text-3xl font-display text-ink">Check if your health insurance covers your visit.</h2>
-          <p class="text-xs text-muted leading-relaxed">
-            AURA Health is directly accredited with all major UK and international health networks. Check your provider below to confirm direct cashless settlement.
-          </p>
-        </div>
-
-        <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-line soft-shadow space-y-3 text-xs">
-          <div>
-            <label class="block font-semibold text-ink mb-1">Select Insurance Provider</label>
-            <select id="insuranceSelect" onchange="checkInsuranceCoverage()" class="w-full bg-parchment border border-line rounded-lg p-2.5 text-ink focus:outline-none focus:border-forest">
-              <option value="bupa">Bupa Global / Bupa UK</option>
-              <option value="axa">AXA Health</option>
-              <option value="aviva">Aviva Healthcare</option>
-              <option value="cigna">Cigna Global</option>
-              <option value="allianz">Allianz Worldwide Care</option>
-              <option value="self">Self-Pay / Non-Insured</option>
-            </select>
-          </div>
-
-          <div id="insuranceResult" class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs text-emerald-900 space-y-1">
-            <div class="font-bold">✓ 100% In-Network Approved</div>
-            <div class="text-[11px] text-emerald-800">Pre-authorization accepted. No out-of-pocket payment required for outpatient consultations.</div>
-          </div>
-
-          <button onclick="openModal('bookingModal')" class="w-full py-2.5 bg-[#163326] text-white text-xs font-semibold rounded-lg hover:bg-black transition">
-            Book With Selected Insurance &rarr;
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clinical Specialties: Distinct Editorial Grid -->
-  <section id="specialties" class="py-24 bg-parchment border-b border-line">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <div class="max-w-2xl mb-16 space-y-3">
-        <span class="text-xs font-bold uppercase tracking-widest text-muted">Specialist Outpatient Units</span>
-        <h2 class="text-4xl font-display text-ink">Evidence-based clinical care across core disciplines.</h2>
-        <p class="text-sm text-muted leading-relaxed">
-          Each department operates private consultation chambers equipped with digital echocardiography, point-of-care laboratory diagnostic panels, and ultrasound imaging.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-6">
-        
-        <!-- Unit 1 -->
-        <div class="bg-white p-7 rounded-2xl border border-line hover-lift transition">
-          <div class="w-10 h-10 rounded-xl bg-forest-light text-forest flex items-center justify-center font-bold text-sm mb-5">
-            01
-          </div>
-          <h3 class="text-xl font-display text-ink mb-2">Preventive Cardiology</h3>
-          <p class="text-xs text-muted leading-relaxed mb-6">
-            Resting 12-lead ECG, 24-hr ambulatory blood pressure telemetry, coronary calcium screening, and advanced lipidology.
-          </p>
-          <button onclick="openModalWithDept('Cardiology')" class="text-xs font-semibold text-forest hover:underline">
-            Schedule Cardiology &rarr;
-          </button>
-        </div>
-
-        <!-- Unit 2 -->
-        <div class="bg-white p-7 rounded-2xl border border-line hover-lift transition">
-          <div class="w-10 h-10 rounded-xl bg-forest-light text-forest flex items-center justify-center font-bold text-sm mb-5">
-            02
-          </div>
-          <h3 class="text-xl font-display text-ink mb-2">Internal Medicine & Endocrine</h3>
-          <p class="text-xs text-muted leading-relaxed mb-6">
-            Investigation of complex metabolic disorders, type-2 diabetes optimization, chronic fatigue, and thyroid ultrasonography.
-          </p>
-          <button onclick="openModalWithDept('Internal Medicine')" class="text-xs font-semibold text-forest hover:underline">
-            Schedule Internal Med &rarr;
-          </button>
-        </div>
-
-        <!-- Unit 3 -->
-        <div class="bg-white p-7 rounded-2xl border border-line hover-lift transition">
-          <div class="w-10 h-10 rounded-xl bg-forest-light text-forest flex items-center justify-center font-bold text-sm mb-5">
-            03
-          </div>
-          <h3 class="text-xl font-display text-ink mb-2">Orthopedics & Joint Clinic</h3>
-          <p class="text-xs text-muted leading-relaxed mb-6">
-            Ultrasound-guided joint therapy, sports injury management, knee & hip preservation, and spine rehabilitation.
-          </p>
-          <button onclick="openModalWithDept('Orthopedics')" class="text-xs font-semibold text-forest hover:underline">
-            Schedule Orthopedic &rarr;
-          </button>
-        </div>
-
-        <!-- Unit 4 -->
-        <div class="bg-white p-7 rounded-2xl border border-line hover-lift transition">
-          <div class="w-10 h-10 rounded-xl bg-forest-light text-forest flex items-center justify-center font-bold text-sm mb-5">
-            04
-          </div>
-          <h3 class="text-xl font-display text-ink mb-2">Pediatrics & Family Health</h3>
-          <p class="text-xs text-muted leading-relaxed mb-6">
-            Unhurried childhood milestone evaluations, comprehensive pediatric immunization schedules, and acute triage.
-          </p>
-          <button onclick="openModalWithDept('Pediatrics')" class="text-xs font-semibold text-forest hover:underline">
-            Schedule Pediatric &rarr;
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Consulting Physicians: Editorial Portrait Roster -->
-  <section id="physicians" class="py-24 bg-white border-b border-line">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+  <!-- Interactive Health Insurance Eligibility Checker -->
+  <section class="section-bordered" id="insurance" style="background: #FFFFFF;">
+    <div class="wrap">
+      <div class="insurance-box">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-muted">Consulting Staff</span>
-          <h2 class="text-4xl font-display text-ink mt-1">Senior Hospital Consultants</h2>
-        </div>
-        <div class="text-xs text-muted bg-parchment px-4 py-2 rounded-full border border-line">
-          All doctors registered on the GMC Specialist Register with active hospital privileges
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        
-        <!-- Doctor 1 -->
-        <div class="bg-parchment rounded-3xl overflow-hidden border border-line hover-lift transition group">
-          <div class="aspect-[4/3] overflow-hidden bg-stone-100 relative">
-            <img 
-              src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" 
-              alt="Dr. Alistair Vance" 
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 right-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-forest font-semibold text-[10px] rounded-full border border-line">
-              Chamber 01
-            </span>
-          </div>
-          <div class="p-6 space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-forest uppercase tracking-wider text-[10px]">Cardiovascular Lead</span>
-              <span class="text-emerald-700 font-semibold text-[11px]">★ 4.95 (380 reviews)</span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-display text-ink">Dr. Alistair Vance</h3>
-              <div class="text-xs text-muted mt-0.5">MBChB, MD, FRCP (Cardiology) • 18 yrs exp</div>
-            </div>
-            <p class="text-xs text-muted leading-relaxed">
-              Consultant Cardiologist at Imperial College Healthcare NHS Trust. Specialist in preventive cardiology, hypertension, and advanced calcium scoring.
-            </p>
-            <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
-              <span class="text-muted text-[11px]">Next: Today at 11:30 AM</span>
-              <button onclick="selectDoctorAndBook('Dr. Alistair Vance')" class="px-3.5 py-1.5 bg-[#163326] text-white rounded-lg font-semibold hover:bg-black transition text-[11px]">
-                Book Chamber &rarr;
-              </button>
-            </div>
-          </div>
+          <span class="eyebrow" style="margin-bottom: 8px; display: inline-block;">Cashless Settlement Guarantee</span>
+          <h2>Check if your health insurance covers your visit.</h2>
+          <p class="text-sm text-muted" style="margin-top: 12px; line-height: 1.6;">
+            AURA Health is directly contracted with all major UK and international health networks. Select your policy provider to verify direct cashless settlement at our reception desk.
+          </p>
         </div>
 
-        <!-- Doctor 2 -->
-        <div class="bg-parchment rounded-3xl overflow-hidden border border-line hover-lift transition group">
-          <div class="aspect-[4/3] overflow-hidden bg-stone-100 relative">
-            <img 
-              src="https://images.unsplash.com/photo-1594824813501-48995a633391?auto=format&fit=crop&w=700&q=80" 
-              alt="Dr. Elena Rostova" 
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 right-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-forest font-semibold text-[10px] rounded-full border border-line">
-              Chamber 02
-            </span>
-          </div>
-          <div class="p-6 space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-forest uppercase tracking-wider text-[10px]">Internal Medicine Lead</span>
-              <span class="text-emerald-700 font-semibold text-[11px]">★ 4.98 (420 reviews)</span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-display text-ink">Dr. Elena Rostova</h3>
-              <div class="text-xs text-muted mt-0.5">MBBS, MRCP (UK), MD • 15 yrs exp</div>
-            </div>
-            <p class="text-xs text-muted leading-relaxed">
-              Senior Consultant in Endocrinology & General Medicine. Expert in complicated diabetes regimens, metabolic syndromes, and autoimmune diagnostics.
-            </p>
-            <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
-              <span class="text-muted text-[11px]">Next: Today at 02:15 PM</span>
-              <button onclick="selectDoctorAndBook('Dr. Elena Rostova')" class="px-3.5 py-1.5 bg-[#163326] text-white rounded-lg font-semibold hover:bg-black transition text-[11px]">
-                Book Chamber &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
+        <div style="background: #FFFFFF; padding: 28px; border-radius: var(--radius-md); box-shadow: var(--elev-ring);">
+          <label style="display: block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; margin-bottom: 8px;">Select Insurer / Network</label>
+          <select id="insDropdown" onchange="runInsuranceCheck()" style="width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: var(--text-sm); margin-bottom: 14px; background: var(--bg);">
+            <option value="bupa">Bupa UK & Bupa Global</option>
+            <option value="axa">AXA Health</option>
+            <option value="aviva">Aviva Healthcare</option>
+            <option value="cigna">Cigna Global Healthcare</option>
+            <option value="allianz">Allianz Care Worldwide</option>
+            <option value="self">Self-Pay / Non-Insured</option>
+          </select>
 
-        <!-- Doctor 3 -->
-        <div class="bg-parchment rounded-3xl overflow-hidden border border-line hover-lift transition group">
-          <div class="aspect-[4/3] overflow-hidden bg-stone-100 relative">
-            <img 
-              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" 
-              alt="Dr. Marcus Keller" 
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 right-3 px-3 py-1 bg-white/90 backdrop-blur-sm text-forest font-semibold text-[10px] rounded-full border border-line">
-              Chamber 03
-            </span>
+          <div id="insResultCard" style="background: #EDF7F0; border: 1px solid #C7E6D0; border-radius: var(--radius-sm); padding: 14px; font-size: 13px; color: #164E2E; margin-bottom: 14px;">
+            <div style="font-weight: 700;">✓ 100% In-Network Direct Billing Approved</div>
+            <div style="font-size: 12px; opacity: 0.85; margin-top: 3px;">Pre-authorized cashless outpatient care. Zero out-of-pocket payment required at reception.</div>
           </div>
-          <div class="p-6 space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-forest uppercase tracking-wider text-[10px]">Orthopedic Surgeon</span>
-              <span class="text-emerald-700 font-semibold text-[11px]">★ 4.91 (290 reviews)</span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-display text-ink">Dr. Marcus Keller</h3>
-              <div class="text-xs text-muted mt-0.5">MS (Ortho), FRCS (Tr & Orth) • 16 yrs exp</div>
-            </div>
-            <p class="text-xs text-muted leading-relaxed">
-              Fellowship-trained surgeon at Royal National Orthopaedic Hospital. Specializes in knee and hip preservation, ultrasound injections, and spine health.
-            </p>
-            <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
-              <span class="text-muted text-[11px]">Next: Tomorrow 10:00 AM</span>
-              <button onclick="selectDoctorAndBook('Dr. Marcus Keller')" class="px-3.5 py-1.5 bg-[#163326] text-white rounded-lg font-semibold hover:bg-black transition text-[11px]">
-                Book Chamber &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
 
+          <button onclick="openModal('bookingModal')" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm);">
+            Schedule With Selected Insurer &rarr;
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Transparent Fee Schedule -->
-  <section id="fees" class="py-24 bg-parchment border-b border-line">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="text-center mb-14 space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-muted">Transparent Billing</span>
-        <h2 class="text-4xl font-display text-ink">Clear, itemized outpatient fees.</h2>
-        <p class="text-xs text-muted">Direct fee-for-service or direct insurer reimbursement with zero hidden desk fees.</p>
+  <!-- Clinical Specialties: Refined Editorial Grid -->
+  <section class="section-bordered" id="specialties">
+    <div class="wrap">
+      <div style="max-w: 640px; margin-bottom: 56px;">
+        <span class="eyebrow" style="margin-bottom: 8px; display: inline-block;">Dedicated Outpatient Suites</span>
+        <h2>Consultation chambers and on-site clinical diagnostics.</h2>
+        <p class="lead" style="margin-top: 12px;">Each suite is headed by a senior hospital consultant physician with point-of-care digital telemetry.</p>
       </div>
 
-      <div class="border border-line rounded-3xl overflow-hidden bg-white soft-shadow">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-forest-subtle border-b border-line text-muted font-bold uppercase tracking-wider">
-            <tr>
-              <th class="py-4 px-6">Consultation & Diagnostic Procedure</th>
-              <th class="py-4 px-6">Duration</th>
-              <th class="py-4 px-6 text-right">Standard Fee</th>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+        <div style="background: var(--surface); padding: 28px; border-radius: var(--radius-md); box-shadow: var(--elev-card);">
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;">SUITE ALPHA</div>
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Preventive Cardiology</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 20px;">Resting 12-lead ECG, 24-hour ambulatory blood pressure monitoring, and coronary calcium profiling.</p>
+          <button onclick="openModalWithDoctor('Dr. Alistair Vance')" class="btn btn-secondary" style="font-size: 12px; padding: 8px 16px;">Book Suite &rarr;</button>
+        </div>
+
+        <div style="background: var(--surface); padding: 28px; border-radius: var(--radius-md); box-shadow: var(--elev-card);">
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;">SUITE BETA</div>
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Internal Medicine</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 20px;">Comprehensive investigation of metabolic disorders, type-2 diabetes optimization, and chronic fatigue.</p>
+          <button onclick="openModalWithDoctor('Dr. Elena Rostova')" class="btn btn-secondary" style="font-size: 12px; padding: 8px 16px;">Book Suite &rarr;</button>
+        </div>
+
+        <div style="background: var(--surface); padding: 28px; border-radius: var(--radius-md); box-shadow: var(--elev-card);">
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;">SUITE GAMMA</div>
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Orthopedics & Spine</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 20px;">Ultrasound-guided joint therapy, sports trauma triage, knee preservation, and spinal ergonomics.</p>
+          <button onclick="openModalWithDoctor('Dr. Marcus Keller')" class="btn btn-secondary" style="font-size: 12px; padding: 8px 16px;">Book Suite &rarr;</button>
+        </div>
+
+        <div style="background: var(--surface); padding: 28px; border-radius: var(--radius-md); box-shadow: var(--elev-card);">
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;">SUITE DELTA</div>
+          <h3 style="font-size: 20px; margin-bottom: 8px;">Pediatric Clinic</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 20px;">Unhurried developmental milestone tracking, scheduled pediatric vaccinations, and acute illness triage.</p>
+          <button onclick="openModalWithDoctor('Dr. Elena Rostova')" class="btn btn-secondary" style="font-size: 12px; padding: 8px 16px;">Book Suite &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consulting Physicians: Editorial Roster with Real Photography -->
+  <section class="section-bordered" id="physicians" style="background: #FFFFFF;">
+    <div class="wrap">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 8px; display: inline-block;">Consulting Staff</span>
+          <h2>Senior Hospital Consultant Physicians</h2>
+        </div>
+        <div class="text-xs text-muted" style="background: var(--bg); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);">
+          All physicians registered on the GMC Specialist Register
+        </div>
+      </div>
+
+      <div class="doc-grid">
+        <!-- Physician 1 -->
+        <div class="doc-card">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Alistair Vance" class="doc-photo" />
+          <div class="doc-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="eyebrow" style="font-size: 10px;">Chamber 01</span>
+              <span style="font-size: 11px; font-weight: 700; color: #166534;">★ 4.95 (380 reviews)</span>
+            </div>
+            <h3 style="font-size: 22px; margin-bottom: 4px;">Dr. Alistair Vance</h3>
+            <div class="text-xs text-muted" style="margin-bottom: 12px;">MBChB, MD, FRCP (Cardiology) • 18 yrs exp</div>
+            <p class="text-xs text-muted" style="line-height: 1.6; margin-bottom: 20px;">
+              Honorary Senior Lecturer in Cardiology. Specializes in preventive cardiology, hypertension, and early coronary calcium scoring.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 14px;">
+              <span class="text-xs text-muted">Next: Today 11:30 AM</span>
+              <button onclick="openModalWithDoctor('Dr. Alistair Vance')" class="btn btn-primary" style="font-size: 11px; padding: 8px 16px;">Book Chamber &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physician 2 -->
+        <div class="doc-card">
+          <img src="https://images.unsplash.com/photo-1594824813501-48995a633391?auto=format&fit=crop&w=700&q=80" alt="Dr. Elena Rostova" class="doc-photo" />
+          <div class="doc-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="eyebrow" style="font-size: 10px;">Chamber 02</span>
+              <span style="font-size: 11px; font-weight: 700; color: #166534;">★ 4.98 (420 reviews)</span>
+            </div>
+            <h3 style="font-size: 22px; margin-bottom: 4px;">Dr. Elena Rostova</h3>
+            <div class="text-xs text-muted" style="margin-bottom: 12px;">MBBS, MRCP (UK), MD • 15 yrs exp</div>
+            <p class="text-xs text-muted" style="line-height: 1.6; margin-bottom: 20px;">
+              Senior Consultant in Endocrinology & General Medicine. Specializes in metabolic syndrome, complicated diabetes, and thyroid health.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 14px;">
+              <span class="text-xs text-muted">Next: Today 02:15 PM</span>
+              <button onclick="openModalWithDoctor('Dr. Elena Rostova')" class="btn btn-primary" style="font-size: 11px; padding: 8px 16px;">Book Chamber &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physician 3 -->
+        <div class="doc-card">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Marcus Keller" class="doc-photo" />
+          <div class="doc-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="eyebrow" style="font-size: 10px;">Chamber 03</span>
+              <span style="font-size: 11px; font-weight: 700; color: #166534;">★ 4.91 (290 reviews)</span>
+            </div>
+            <h3 style="font-size: 22px; margin-bottom: 4px;">Dr. Marcus Keller</h3>
+            <div class="text-xs text-muted" style="margin-bottom: 12px;">MS (Ortho), FRCS (Tr & Orth) • 16 yrs exp</div>
+            <p class="text-xs text-muted" style="line-height: 1.6; margin-bottom: 20px;">
+              Consultant Orthopedic Surgeon. Fellow at Royal National Orthopaedic Hospital, focusing on hip and knee preservation and spine care.
+            </p>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 14px;">
+              <span class="text-xs text-muted">Next: Tomorrow 10:00 AM</span>
+              <button onclick="openModalWithDoctor('Dr. Marcus Keller')" class="btn btn-primary" style="font-size: 11px; padding: 8px 16px;">Book Chamber &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Fee Tariff -->
+  <section class="section-bordered" id="fees">
+    <div class="wrap" style="max-width: 860px;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow" style="margin-bottom: 8px; display: inline-block;">Transparent Billing</span>
+        <h2>Honest, itemized consultation tariffs.</h2>
+        <p class="text-sm text-muted" style="margin-top: 8px;">Direct cashless insurer settlement or direct patient fee with no hidden desk fees.</p>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: var(--radius-lg); box-shadow: var(--elev-card); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+          <thead>
+            <tr style="background: var(--surface-warm); border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted);">
+              <th style="padding: 16px 24px;">Outpatient Service</th>
+              <th style="padding: 16px 24px;">Duration</th>
+              <th style="padding: 16px 24px; text-align: right;">Standard Tariff</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-line text-ink">
-            <tr class="hover:bg-parchment/60 transition">
-              <td class="py-4 px-6">
-                <div class="font-bold text-sm">Initial Specialist Outpatient Consultation</div>
-                <div class="text-muted text-[11px] mt-0.5">Full medical history, clinical exam, point-of-care baseline testing</div>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 18px 24px;">
+                <div style="font-weight: 700; color: var(--fg);">Initial Specialist Outpatient Consultation</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Comprehensive clinical exam, baseline vitals, and diagnostic plan</div>
               </td>
-              <td class="py-4 px-6 text-muted">30 min</td>
-              <td class="py-4 px-6 text-right font-bold text-sm">£145.00</td>
+              <td style="padding: 18px 24px; color: var(--muted);">30 min</td>
+              <td style="padding: 18px 24px; text-align: right; font-weight: 700; font-size: 16px;">£145.00</td>
             </tr>
-            <tr class="hover:bg-parchment/60 transition">
-              <td class="py-4 px-6">
-                <div class="font-bold text-sm">Follow-up Review Consultation</div>
-                <div class="text-muted text-[11px] mt-0.5">Laboratory report analysis, prescription review, treatment monitoring</div>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 18px 24px;">
+                <div style="font-weight: 700; color: var(--fg);">Follow-up Review & Treatment Adjustment</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Report analysis, digital e-prescription renewal, and progress check</div>
               </td>
-              <td class="py-4 px-6 text-muted">20 min</td>
-              <td class="py-4 px-6 text-right font-bold text-sm">£85.00</td>
+              <td style="padding: 18px 24px; color: var(--muted);">20 min</td>
+              <td style="padding: 18px 24px; text-align: right; font-weight: 700; font-size: 16px;">£85.00</td>
             </tr>
-            <tr class="hover:bg-parchment/60 transition">
-              <td class="py-4 px-6">
-                <div class="font-bold text-sm">Resting 12-Lead ECG & Cardiologist Report</div>
-                <div class="text-muted text-[11px] mt-0.5">Immediate digital rhythm strip, QT analysis, and formal signed report</div>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 18px 24px;">
+                <div style="font-weight: 700; color: var(--fg);">Resting 12-Lead ECG & Cardiologist Strip Review</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Immediate digital rhythm analysis and signed clinical report</div>
               </td>
-              <td class="py-4 px-6 text-muted">15 min</td>
-              <td class="py-4 px-6 text-right font-bold text-sm">£75.00</td>
+              <td style="padding: 18px 24px; color: var(--muted);">15 min</td>
+              <td style="padding: 18px 24px; text-align: right; font-weight: 700; font-size: 16px;">£75.00</td>
             </tr>
-            <tr class="hover:bg-parchment/60 transition">
-              <td class="py-4 px-6">
-                <div class="font-bold text-sm">Executive Diagnostic Health Screen (48 Biomarkers)</div>
-                <div class="text-muted text-[11px] mt-0.5">Complete metabolic, lipid, liver, renal panels, and doctor consultation</div>
+            <tr>
+              <td style="padding: 18px 24px;">
+                <div style="font-weight: 700; color: var(--fg);">Comprehensive Health Diagnostic Screen (48 Biomarkers)</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Full metabolic, lipid, thyroid, renal profile & doctor consultation</div>
               </td>
-              <td class="py-4 px-6 text-muted">60 min</td>
-              <td class="py-4 px-6 text-right font-bold text-sm">£320.00</td>
+              <td style="padding: 18px 24px; color: var(--muted);">60 min</td>
+              <td style="padding: 18px 24px; text-align: right; font-weight: 700; font-size: 16px;">£320.00</td>
             </tr>
           </tbody>
         </table>
@@ -531,60 +651,59 @@
     </div>
   </section>
 
-  <!-- Location & Facility Information -->
-  <section id="location" class="py-20 bg-white border-b border-line">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-      <div class="space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-muted">Harley Street Facility</span>
-        <h2 class="text-4xl font-display text-ink">Medical Suites No. 04</h2>
-        <div class="text-sm text-muted space-y-2 leading-relaxed">
-          <p class="font-medium text-ink">Suite 4, Second Floor, 32 Harley Street, London W1G 9PS</p>
-          <p>Oxford Circus & Regent's Park Underground Stations are within 5 minutes walk.</p>
-          <p>Private patient parking reserved at Q-Park Cavendish Square.</p>
-          <p class="pt-2"><strong class="text-ink">Telephone:</strong> +44 (0)20 7946 0912</p>
-          <p><strong class="text-ink">Email:</strong> desk@aurahealthsuites.co.uk</p>
+  <!-- Location & Facility Access -->
+  <section class="section-bordered" id="location" style="background: #FFFFFF;">
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 8px; display: inline-block;">Harley Street Location</span>
+          <h2>AURA Medical Suites No. 04</h2>
+          <div style="margin-top: 16px; font-size: 14px; color: var(--muted); line-height: 1.8;">
+            <p><strong style="color: var(--fg);">Address:</strong> Suite 4, Second Floor, 32 Harley Street, London W1G 9PS</p>
+            <p>Oxford Circus and Regent's Park Underground Stations are within 5 minutes walk.</p>
+            <p>Reserved patient parking available at Q-Park Cavendish Square.</p>
+            <p><strong style="color: var(--fg);">Telephone:</strong> +44 20 7946 0912</p>
+            <p><strong style="color: var(--fg);">Desk Email:</strong> reception@aurahealthsuites.co.uk</p>
+          </div>
         </div>
-      </div>
 
-      <div class="bg-parchment p-8 rounded-3xl border border-line soft-shadow space-y-4 text-xs">
-        <h3 class="text-lg font-display text-ink font-bold border-b border-line pb-3">Consultation Hours</h3>
-        <div class="flex justify-between py-1 text-muted">
-          <span>Monday through Friday</span>
-          <span class="font-bold text-ink">08:00 – 20:00</span>
-        </div>
-        <div class="flex justify-between py-1 text-muted">
-          <span>Saturday (Urgent Consultations)</span>
-          <span class="font-bold text-ink">09:00 – 16:00</span>
-        </div>
-        <div class="flex justify-between py-1 text-muted">
-          <span>Sunday (On-Call Consultant)</span>
-          <span class="text-muted">Emergency Line Active</span>
-        </div>
-        <div class="pt-3 border-t border-line text-emerald-800 font-semibold flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          Direct on-call physician connected 24/7.
+        <div style="background: var(--bg); padding: 36px; border-radius: var(--radius-lg); box-shadow: var(--elev-ring);">
+          <h3 style="font-size: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">Chamber Working Hours</h3>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0;">
+            <span style="color: var(--muted);">Monday – Friday</span>
+            <span style="font-weight: 700; color: var(--fg);">08:00 – 20:00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0;">
+            <span style="color: var(--muted);">Saturday (Urgent Outpatients)</span>
+            <span style="font-weight: 700; color: var(--fg);">09:00 – 16:00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0;">
+            <span style="color: var(--muted);">Sunday</span>
+            <span style="color: var(--muted);">On-Call Consultant Connected</span>
+          </div>
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 600; color: #166534;">
+            ● 24/7 direct physician triage telephone connected.
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#163326] text-emerald-100/70 text-xs py-12 mt-auto">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-forest flex items-center justify-center font-display text-lg font-bold">
-          A
-        </div>
+  <footer style="background: #11251D; color: rgba(255, 255, 255, 0.7); font-size: 13px; padding: 48px 0;">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark" style="background: rgba(255,255,255,0.15);">A</div>
         <div>
-          <span class="font-display text-base text-white">AURA Health & Specialist Clinic</span>
-          <span class="text-emerald-200/50 ml-2">© 2025 All Rights Reserved. Care Quality Commission (CQC) Regulated.</span>
+          <div style="font-family: var(--font-display); font-size: 18px; color: #FFFFFF;">AURA Health & Specialist Clinic</div>
+          <div style="font-size: 11px; opacity: 0.75;">© 2025 All Rights Reserved. Regulated by the Care Quality Commission (CQC).</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-6 text-[11px] font-medium text-emerald-200/90">
-        <button onclick="openModal('portalModal')" class="hover:text-white transition">Doctor EMR Console</button>
-        <button onclick="openModal('portalModal')" class="hover:text-white transition">Reception Queue Manager</button>
-        <button onclick="openModal('portalModal')" class="hover:text-white transition">Patient Health Records</button>
+      <div style="display: flex; gap: 24px; font-size: 12px; font-weight: 600;">
+        <a href="javascript:void(0)" onclick="openModal('portalModal')" style="color: rgba(255,255,255,0.85); text-decoration: none;">Doctor EMR Console</a>
+        <a href="javascript:void(0)" onclick="openModal('portalModal')" style="color: rgba(255,255,255,0.85); text-decoration: none;">Reception Queue Desk</a>
+        <a href="javascript:void(0)" onclick="openModal('portalModal')" style="color: rgba(255,255,255,0.85); text-decoration: none;">Patient Health Records</a>
       </div>
     </div>
   </footer>
@@ -592,170 +711,151 @@
   <!-- ================= BESPOKE WORKING INTERACTIVE MODALS ================= -->
 
   <!-- 1. APPOINTMENT BOOKING MODAL -->
-  <div id="bookingModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-line max-w-lg w-full p-8 shadow-2xl relative animate-in fade-in duration-150">
-      <button onclick="closeModal('bookingModal')" class="absolute top-5 right-5 text-muted hover:text-ink text-xl font-bold">&times;</button>
+  <div id="bookingModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button onclick="closeModal('bookingModal')" style="position: absolute; top: 20px; right: 24px; border: none; background: transparent; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
       
-      <div id="bookingFormContainer">
-        <div class="border-b border-line pb-4 mb-6">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-forest">Harley Street Outpatients</div>
-          <h3 class="text-2xl font-display text-ink mt-0.5">Schedule Consultation</h3>
-          <p class="text-xs text-muted mt-1">Select specialty, consulting doctor, and your preferred appointment slot.</p>
-        </div>
+      <div id="bookingFormPane">
+        <span class="eyebrow" style="font-size: 10px; margin-bottom: 4px; display: inline-block;">AURA Harley Street</span>
+        <h3 style="font-size: 24px; margin-bottom: 6px;">Schedule Outpatient Consultation</h3>
+        <p class="text-xs text-muted" style="margin-bottom: 24px;">Select consulting doctor and your preferred time slot.</p>
 
-        <form id="appointmentForm" onsubmit="handleAppointmentSubmit(event)" class="space-y-4 text-xs">
-          <div>
-            <label class="block font-semibold text-ink mb-1.5">Specialty Department</label>
-            <select id="modalDept" onchange="syncDoctorOptions()" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink focus:outline-none focus:border-forest">
-              <option value="cardio">Preventive Cardiology & Vascular Clinic</option>
-              <option value="internal">General Internal Medicine & Endocrine</option>
-              <option value="ortho">Orthopedics & Joint Clinic</option>
-              <option value="pediatric">Pediatric & Child Health</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block font-semibold text-ink mb-1.5">Consulting Physician</label>
-            <select id="modalDoctor" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink focus:outline-none focus:border-forest">
+        <form onsubmit="handleFormalBooking(event)">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Consulting Physician</label>
+            <select id="docSelectBox" style="width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
               <option>Dr. Alistair Vance (FRCP, Cardiology • Chamber 01)</option>
               <option>Dr. Elena Rostova (MRCP, Internal Med • Chamber 02)</option>
               <option>Dr. Marcus Keller (FRCS, Ortho • Chamber 03)</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
             <div>
-              <label class="block font-semibold text-ink mb-1.5">Date</label>
-              <input type="date" required id="modalDate" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink focus:outline-none">
+              <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Consultation Date</label>
+              <input type="date" required id="bookingDateField" style="width: 100%; padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
             </div>
             <div>
-              <label class="block font-semibold text-ink mb-1.5">Time Slot</label>
-              <select id="modalSlot" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink focus:outline-none">
-                <option>09:30 AM – 10:00 AM</option>
-                <option>10:15 AM – 10:45 AM</option>
+              <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Chamber Slot</label>
+              <select id="bookingSlotField" style="width: 100%; padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
+                <option>10:00 AM – 10:30 AM</option>
                 <option>11:30 AM – 12:00 PM</option>
-                <option>02:30 PM – 03:00 PM</option>
-                <option>04:15 PM – 04:45 PM</option>
+                <option>02:15 PM – 02:45 PM</option>
+                <option>04:30 PM – 05:00 PM</option>
               </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
             <div>
-              <label class="block font-semibold text-ink mb-1.5">Patient Full Name</label>
-              <input type="text" required placeholder="e.g. Eleanor Vance" id="modalPatientName" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink">
+              <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Patient Full Name</label>
+              <input type="text" required placeholder="e.g. Eleanor Vance" id="patNameField" style="width: 100%; padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
             </div>
             <div>
-              <label class="block font-semibold text-ink mb-1.5">Contact Telephone</label>
-              <input type="tel" required placeholder="+44 7..." id="modalPatientPhone" class="w-full bg-parchment border border-line rounded-xl p-3 text-ink">
+              <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Contact Phone</label>
+              <input type="tel" required placeholder="+44 7..." id="patPhoneField" style="width: 100%; padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
             </div>
           </div>
 
-          <div>
-            <label class="block font-semibold text-ink mb-1.5">Symptoms or Reason for Visit</label>
-            <textarea rows="2" placeholder="Briefly describe primary medical concern..." id="modalSymptoms" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink"></textarea>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Symptoms or Reason for Consultation</label>
+            <input type="text" placeholder="e.g. Chest tightness, routine blood check..." id="patReasonField" style="width: 100%; padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-body); font-size: 13px; background: var(--bg);">
           </div>
 
-          <button type="submit" class="w-full py-3.5 bg-[#163326] hover:bg-[#0E2219] text-white font-semibold rounded-xl text-sm transition shadow-sm mt-3">
-            Confirm & Reserve Chamber Slot
+          <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm); padding: 14px;">
+            Confirm Chamber Reservation &rarr;
           </button>
         </form>
       </div>
 
-      <!-- Confirmation Card -->
-      <div id="bookingSuccessCard" class="hidden text-center py-6 space-y-4">
-        <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-        <h4 class="font-display text-3xl text-ink">Consultation Reserved</h4>
-        <div class="bg-parchment p-5 rounded-2xl border border-line text-left text-xs space-y-2 text-ink">
-          <div class="flex justify-between items-center border-b border-line pb-2">
-            <span class="text-muted">Chamber Token:</span>
-            <span id="confirmToken" class="font-bold text-forest bg-white px-3 py-1 rounded-full border border-line">#AUR-742</span>
-          </div>
-          <div><strong class="text-muted">Doctor:</strong> <span id="confirmDoc" class="font-bold text-ink">Dr. Alistair Vance</span></div>
-          <div><strong class="text-muted">Patient:</strong> <span id="confirmName" class="text-ink">Eleanor Vance</span></div>
-          <div><strong class="text-muted">Reserved Time:</strong> <span id="confirmTime" class="text-ink">Tomorrow at 10:15 AM</span></div>
-          <div><strong class="text-muted">Suite Address:</strong> AURA Health, 32 Harley Street, Second Floor</div>
+      <!-- Confirmation Slip -->
+      <div id="bookingSuccessPane" style="display: none; text-align: center; padding: 20px 0;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: #EDF7F0; color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px;">✓</div>
+        <h3 style="font-size: 26px; margin-bottom: 8px;">Consultation Confirmed</h3>
+        <div style="background: var(--bg); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: left; font-size: 13px; line-height: 1.8; margin-bottom: 20px;">
+          <div><strong>Token Number:</strong> <span id="slipToken" style="font-weight: 700; color: var(--accent); background: #FFFFFF; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border);">#AUR-812</span></div>
+          <div><strong>Doctor:</strong> <span id="slipDoc">Dr. Alistair Vance</span></div>
+          <div><strong>Patient:</strong> <span id="slipName">Eleanor Vance</span></div>
+          <div><strong>Reserved Time:</strong> <span id="slipTime">Tomorrow at 11:30 AM</span></div>
+          <div><strong>Location:</strong> AURA Health, 32 Harley Street, 2nd Floor</div>
         </div>
-        <p class="text-xs text-muted">A confirmation SMS with QR check-in code has been dispatched to your mobile.</p>
-        <button onclick="resetBookingModal()" class="px-6 py-2.5 bg-[#163326] text-white font-semibold text-xs rounded-full">Close Desk</button>
+        <p class="text-xs text-muted" style="margin-bottom: 20px;">A confirmation SMS with your digital pass has been sent to your mobile phone.</p>
+        <button onclick="resetBookingFlow()" class="btn btn-secondary">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. MULTI-ROLE PORTAL ACCESS (DOCTOR EMR, RECEPTION QUEUE, PATIENT LABS) -->
-  <div id="portalModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-line max-w-lg w-full p-8 shadow-2xl relative animate-in fade-in duration-150">
-      <button onclick="closeModal('portalModal')" class="absolute top-5 right-5 text-muted hover:text-ink text-xl font-bold">&times;</button>
+  <!-- 2. CLINICAL PORTALS (DOCTOR EMR, RECEPTION QUEUE, PATIENT LABS) -->
+  <div id="portalModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button onclick="closeModal('portalModal')" style="position: absolute; top: 20px; right: 24px; border: none; background: transparent; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
       
-      <div class="border-b border-line pb-4 mb-5">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-forest">AURA Medical OS</div>
-        <h3 class="text-2xl font-display text-ink mt-0.5">Clinical Portal Console</h3>
-        <p class="text-xs text-muted mt-1">Select role to simulate live physician, reception, or patient interface.</p>
+      <span class="eyebrow" style="font-size: 10px; margin-bottom: 4px; display: inline-block;">AURA Healthcare OS</span>
+      <h3 style="font-size: 24px; margin-bottom: 6px;">Clinical Portal Access</h3>
+      <p class="text-xs text-muted" style="margin-bottom: 18px;">Switch roles to simulate live physician EMR, reception desk, or patient records.</p>
+
+      <div class="segmented">
+        <button type="button" id="segDoc" class="active" onclick="setRole('doc')">Doctor EMR</button>
+        <button type="button" id="segDesk" onclick="setRole('desk')">Reception Desk</button>
+        <button type="button" id="segPat" onclick="setRole('pat')">Patient Portal</button>
       </div>
 
-      <!-- Segmented Pill Control -->
-      <div class="grid grid-cols-3 gap-1 bg-parchment p-1 rounded-xl border border-line mb-5 text-xs font-semibold text-muted">
-        <button id="tabDoctor" onclick="switchLoginRole('doctor')" class="py-2 rounded-lg bg-white text-ink shadow-sm">Doctor</button>
-        <button id="tabReception" onclick="switchLoginRole('reception')" class="py-2 rounded-lg hover:text-ink">Reception</button>
-        <button id="tabPatient" onclick="switchLoginRole('patient')" class="py-2 rounded-lg hover:text-ink">Patient</button>
-      </div>
-
-      <!-- A. DOCTOR CONSOLE -->
-      <div id="roleDoctorForm" class="space-y-4 text-xs">
-        <div class="bg-forest-light p-3.5 rounded-xl border border-forest-border text-forest text-[11px] leading-relaxed">
-          👨‍⚕️ <strong>Physician EMR Console:</strong> Chamber 01 schedule active. View patient vitals, write electronic prescriptions, and view diagnostic telemetry.
+      <!-- Doctor View -->
+      <div id="viewDoc" style="font-size: 13px;">
+        <div style="background: var(--surface-warm); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; margin-bottom: 16px; line-height: 1.5;">
+          👨‍⚕️ <strong>Physician EMR Console:</strong> Chamber 01 active. Dr. Alistair Vance, FRCP.
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">GMC License / PIN</label>
-          <input type="text" id="docId" value="GMC-749102 (Dr. Alistair Vance)" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink font-medium">
+        <div style="margin-bottom: 12px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">Physician GMC License</label>
+          <input type="text" value="GMC-749102" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">Passcode</label>
-          <input type="password" id="docPass" value="••••••••" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink">
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">Passcode</label>
+          <input type="password" value="••••••••" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <button onclick="authenticateRole('Doctor')" class="w-full py-3 bg-[#163326] hover:bg-[#0E2219] text-white font-semibold rounded-xl text-xs transition">
-          Open Doctor EMR Dashboard
+        <button onclick="authRoleSimulation('Doctor')" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm);">
+          Open Physician EMR Dashboard &rarr;
         </button>
       </div>
 
-      <!-- B. RECEPTIONIST CONSOLE -->
-      <div id="roleReceptionForm" class="space-y-4 text-xs hidden">
-        <div class="bg-forest-light p-3.5 rounded-xl border border-forest-border text-forest text-[11px] leading-relaxed">
-          📋 <strong>Front Desk Queue Manager:</strong> Manage patient check-ins, issue chamber tokens, and print laboratory receipts.
+      <!-- Reception View -->
+      <div id="viewDesk" style="display: none; font-size: 13px;">
+        <div style="background: var(--surface-warm); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; margin-bottom: 16px; line-height: 1.5;">
+          📋 <strong>Front Desk Queue Manager:</strong> Manage patient check-ins and token tickets.
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">Desk Station ID</label>
-          <input type="text" id="deskId" value="DESK-HARLEY-02" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink font-medium">
+        <div style="margin-bottom: 12px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">Desk Terminal</label>
+          <input type="text" value="DESK-STATION-HARLEY" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">Access Passcode</label>
-          <input type="password" id="deskPass" value="••••••••" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink">
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">Passcode</label>
+          <input type="password" value="••••••••" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <button onclick="authenticateRole('Receptionist')" class="w-full py-3 bg-[#163326] hover:bg-[#0E2219] text-white font-semibold rounded-xl text-xs transition">
-          Launch Front Desk Terminal
+        <button onclick="authRoleSimulation('Receptionist')" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm);">
+          Launch Reception Terminal &rarr;
         </button>
       </div>
 
-      <!-- C. PATIENT CONSOLE -->
-      <div id="rolePatientForm" class="space-y-4 text-xs hidden">
-        <div class="bg-forest-light p-3.5 rounded-xl border border-forest-border text-forest text-[11px] leading-relaxed">
-          👤 <strong>Patient Health Record:</strong> View recent consultation reports, download laboratory biomarker results, and view medication plans.
+      <!-- Patient View -->
+      <div id="viewPat" style="display: none; font-size: 13px;">
+        <div style="background: var(--surface-warm); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; margin-bottom: 16px; line-height: 1.5;">
+          👤 <strong>Patient Health Dossier:</strong> Download diagnostic blood work and consultation notes.
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">Registered Mobile or UHID</label>
-          <input type="text" id="patientUhid" placeholder="+44 7... or UHID-8812" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink">
+        <div style="margin-bottom: 12px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">Registered Mobile / UHID</label>
+          <input type="text" placeholder="+44 7... or UHID-8812" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <div>
-          <label class="block font-semibold text-ink mb-1">SMS Verification Code (OTP)</label>
-          <input type="password" id="patientOtp" placeholder="Enter 6-digit OTP" class="w-full bg-parchment border border-line rounded-xl p-2.5 text-ink">
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px;">SMS OTP Code</label>
+          <input type="password" placeholder="6-digit verification code" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-family: var(--font-body);">
         </div>
-        <button onclick="authenticateRole('Patient')" class="w-full py-3 bg-[#163326] hover:bg-[#0E2219] text-white font-semibold rounded-xl text-xs transition">
-          Access Health Dossier
+        <button onclick="authRoleSimulation('Patient')" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-sm);">
+          View Patient Records &rarr;
         </button>
       </div>
 
-      <!-- Portal Result Display -->
-      <div id="portalResult" class="hidden mt-4 p-4 bg-parchment rounded-2xl border border-line text-xs text-ink space-y-2"></div>
+      <!-- Live Auth Response Banner -->
+      <div id="authBanner" style="display: none; margin-top: 16px; padding: 14px; border-radius: var(--radius-sm); background: #FFFFFF; border: 1px solid var(--border); font-size: 12px; line-height: 1.6;"></div>
     </div>
   </div>
 
@@ -764,20 +864,9 @@
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-    function openModalWithDept(dept) {
+    function openModalWithDoctor(doc) {
       openModal('bookingModal');
-      const sel = document.getElementById('modalDept');
-      for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].text.toLowerCase().includes(dept.toLowerCase())) {
-          sel.selectedIndex = i;
-          break;
-        }
-      }
-    }
-
-    function selectDoctorAndBook(doc) {
-      openModal('bookingModal');
-      const sel = document.getElementById('modalDoctor');
+      const sel = document.getElementById('docSelectBox');
       for (let i = 0; i < sel.options.length; i++) {
         if (sel.options[i].text.includes(doc)) {
           sel.selectedIndex = i;
@@ -786,139 +875,101 @@
       }
     }
 
-    // Interactive Symptom Filter
-    const symptomData = {
-      cardio: {
-        name: "Dr. Alistair Vance, FRCP",
-        spec: "Chamber 01 • Next Slot: Today 11:30 AM",
-        img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=120&q=80"
-      },
-      internal: {
-        name: "Dr. Elena Rostova, MRCP",
-        spec: "Chamber 02 • Next Slot: Today 02:15 PM",
-        img: "https://images.unsplash.com/photo-1594824813501-48995a633391?auto=format&fit=crop&w=120&q=80"
-      },
-      ortho: {
-        name: "Dr. Marcus Keller, FRCS",
-        spec: "Chamber 03 • Next Slot: Tomorrow 10:00 AM",
-        img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&q=80"
-      },
-      pediatric: {
-        name: "Dr. Mira Chen, FAAP",
-        spec: "Suite 04 • Next Slot: Today 04:30 PM",
-        img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=80"
-      }
-    };
-
-    function filterBySymptom(key) {
-      const keys = ['cardio', 'internal', 'ortho', 'pediatric'];
-      keys.forEach(k => {
-        const btn = document.getElementById(`pill-${k}`);
-        if (k === key) {
-          btn.className = "px-3.5 py-2 rounded-lg bg-forest text-white font-medium transition";
-        } else {
-          btn.className = "px-3.5 py-2 rounded-lg bg-parchment hover:bg-stone-200 text-ink font-medium transition";
-        }
-      });
-
-      const d = symptomData[key];
-      document.getElementById('dynDocName').textContent = d.name;
-      document.getElementById('dynDocSpec').textContent = d.spec;
-      document.getElementById('dynDocImg').src = d.img;
+    // Cal Day & Slot Selection
+    function selectCalDay(dayNum) {
+      document.getElementById('dayBtn1').className = dayNum === 1 ? 'cal-day-btn active' : 'cal-day-btn';
+      document.getElementById('dayBtn2').className = dayNum === 2 ? 'cal-day-btn active' : 'cal-day-btn';
+      document.getElementById('dayBtn3').className = dayNum === 3 ? 'cal-day-btn active' : 'cal-day-btn';
     }
 
-    function bookFilteredDoc() {
-      const activeDoc = document.getElementById('dynDocName').textContent;
-      selectDoctorAndBook(activeDoc.split(',')[0]);
+    function pickSlotAndBook(slot) {
+      openModal('bookingModal');
+      const sel = document.getElementById('bookingSlotField');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.includes(slot)) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
     }
 
     // Insurance Checker
-    function checkInsuranceCoverage() {
-      const val = document.getElementById('insuranceSelect').value;
-      const res = document.getElementById('insuranceResult');
+    function runInsuranceCheck() {
+      const val = document.getElementById('insDropdown').value;
+      const card = document.getElementById('insResultCard');
       if (val === 'self') {
-        res.className = "p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900 space-y-1";
-        res.innerHTML = "<div class='font-bold'>Standard Outpatient Tariff: £145</div><div class='text-[11px] text-amber-800'>Itemized receipt provided immediately for manual tax and HSA/FSA claims.</div>";
+        card.style.background = '#FFFBEB';
+        card.style.borderColor = '#FDE68A';
+        card.style.color = '#92400E';
+        card.innerHTML = '<strong>Standard Outpatient Tariff: £145.00</strong><div style="font-size: 12px; margin-top: 3px;">Itemized receipt provided immediately for manual tax or international claims.</div>';
       } else {
-        res.className = "p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs text-emerald-900 space-y-1";
-        res.innerHTML = "<div class='font-bold'>✓ 100% In-Network Approved</div><div class='text-[11px] text-emerald-800'>Direct settlement accepted. No payment required at clinic reception.</div>";
+        card.style.background = '#EDF7F0';
+        card.style.borderColor = '#C7E6D0';
+        card.style.color = '#164E2E';
+        card.innerHTML = '<strong>✓ 100% In-Network Direct Billing Approved</strong><div style="font-size: 12px; margin-top: 3px;">Pre-authorized cashless outpatient care. Zero out-of-pocket payment required at reception.</div>';
       }
     }
 
-    // Role Tab Switcher
-    function switchLoginRole(role) {
-      const tabs = ['doctor', 'reception', 'patient'];
-      tabs.forEach(t => {
-        document.getElementById(`tab${capitalize(t)}`).className = t === role 
-          ? "py-2 rounded-lg bg-white text-ink shadow-sm"
-          : "py-2 rounded-lg hover:text-ink";
-        document.getElementById(`role${capitalize(t)}Form`).classList.toggle('hidden', t !== role);
-      });
-      document.getElementById('portalResult').classList.add('hidden');
-    }
-    function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    // Role Switcher
+    function setRole(role) {
+      document.getElementById('segDoc').className = role === 'doc' ? 'active' : '';
+      document.getElementById('segDesk').className = role === 'desk' ? 'active' : '';
+      document.getElementById('segPat').className = role === 'pat' ? 'active' : '';
 
-    // Role Authentication Simulation
-    function authenticateRole(roleName) {
-      const box = document.getElementById('portalResult');
-      box.classList.remove('hidden');
-      if (roleName === 'Doctor') {
-        box.innerHTML = `
-          <div class="font-bold text-forest text-sm">✓ Physician EMR Console Active: Dr. Alistair Vance, FRCP</div>
-          <div class="text-muted text-[11px] leading-relaxed">
-            Chamber 01 active. Today: <strong>8 scheduled outpatients</strong>. Next patient: <em>Eleanor Vance (11:30 AM)</em>.<br>
-            Current Vitals: <strong>BP 122/78 mmHg</strong> • <strong>HR 68 bpm</strong> • <strong>SpO2 99%</strong>.<br>
-            <span class="text-emerald-700 font-semibold">● Digital e-Prescription Pad & Lab Ordering Unlocked</span>
-          </div>
+      document.getElementById('viewDoc').style.display = role === 'doc' ? 'block' : 'none';
+      document.getElementById('viewDesk').style.display = role === 'desk' ? 'block' : 'none';
+      document.getElementById('viewPat').style.display = role === 'pat' ? 'block' : 'none';
+      document.getElementById('authBanner').style.display = 'none';
+    }
+
+    // Role Simulation
+    function authRoleSimulation(role) {
+      const b = document.getElementById('authBanner');
+      b.style.display = 'block';
+      if (role === 'Doctor') {
+        b.innerHTML = `
+          <strong style="color: var(--accent);">✓ Verified: Dr. Alistair Vance, FRCP</strong><br>
+          Chamber 01 active. Today: <strong>8 scheduled patients</strong>. Next: <em>Eleanor Vance (11:30 AM)</em>.<br>
+          Vitals: <strong>BP 122/78 mmHg</strong> • <strong>Pulse 68 bpm</strong> • <strong>SpO2 99%</strong>.<br>
+          <span style="color: var(--success); font-weight: 700;">● Digital e-Prescription Pad Unlocked</span>
         `;
-      } else if (roleName === 'Receptionist') {
-        box.innerHTML = `
-          <div class="font-bold text-forest text-sm">✓ Reception Desk 02 Ready</div>
-          <div class="text-muted text-[11px] leading-relaxed">
-            Live Queue: <strong>14 Checked-In</strong>, 2 in Waiting Lounge. Token printer connected.<br>
-            Active Chambers: <strong>Chamber 01 (Dr. Vance)</strong>, <strong>Chamber 02 (Dr. Rostova)</strong>.<br>
-            <span class="text-emerald-700 font-semibold">● Fast Check-In & RFID Badge Dispenser Online</span>
-          </div>
+      } else if (role === 'Receptionist') {
+        b.innerHTML = `
+          <strong style="color: var(--accent);">✓ Reception Desk 02 Ready</strong><br>
+          Live Queue: <strong>14 Checked-In</strong>, 2 in Waiting Lounge. Token printer connected.<br>
+          <span style="color: var(--success); font-weight: 700;">● Active Chamber Tokens Dispatched</span>
         `;
       } else {
-        box.innerHTML = `
-          <div class="font-bold text-forest text-sm">✓ Patient Health Dossier Unlocked</div>
-          <div class="text-muted text-[11px] leading-relaxed">
-            Welcome back. 1 verified laboratory result ready: <strong>Comprehensive 48-Biomarker Metabolic Panel (Nov 26, 2026)</strong>.<br>
-            All lipid & thyroid markers within optimal baseline ranges.<br>
-            <span class="text-emerald-700 font-semibold">● PDF Diagnostic Dossier Ready for Download</span>
-          </div>
+        b.innerHTML = `
+          <strong style="color: var(--accent);">✓ Patient Health Record Unlocked</strong><br>
+          1 new Diagnostic Blood Screen ready for download (Nov 26, 2026).<br>
+          All 48 biomarkers within optimal reference thresholds.<br>
+          <span style="color: var(--success); font-weight: 700;">● PDF Health Dossier Ready</span>
         `;
       }
     }
 
-    // Appointment Submit Flow
-    function handleAppointmentSubmit(e) {
+    // Booking Submission Flow
+    function handleFormalBooking(e) {
       e.preventDefault();
-      const doc = document.getElementById('modalDoctor').value;
-      const name = document.getElementById('modalPatientName').value;
-      const slot = document.getElementById('modalSlot').value;
-      const date = document.getElementById('modalDate').value || 'Tomorrow';
+      document.getElementById('slipDoc').textContent = document.getElementById('docSelectBox').value.split('(')[0];
+      document.getElementById('slipName').textContent = document.getElementById('patNameField').value;
+      document.getElementById('slipTime').textContent = `${document.getElementById('bookingDateField').value || 'Tomorrow'} at ${document.getElementById('bookingSlotField').value}`;
+      document.getElementById('slipToken').textContent = `#AUR-${Math.floor(100 + Math.random() * 900)}`;
 
-      document.getElementById('confirmDoc').textContent = doc.split('(')[0];
-      document.getElementById('confirmName').textContent = name;
-      document.getElementById('confirmTime').textContent = `${date} at ${slot}`;
-      document.getElementById('confirmToken').textContent = `#AUR-${Math.floor(100 + Math.random() * 900)}`;
-
-      document.getElementById('bookingFormContainer').classList.add('hidden');
-      document.getElementById('bookingSuccessCard').classList.remove('hidden');
+      document.getElementById('bookingFormPane').style.display = 'none';
+      document.getElementById('bookingSuccessPane').style.display = 'block';
     }
 
-    function resetBookingModal() {
-      document.getElementById('bookingFormContainer').classList.remove('hidden');
-      document.getElementById('bookingSuccessCard').classList.add('hidden');
-      document.getElementById('appointmentForm').reset();
+    function resetBookingFlow() {
+      document.getElementById('bookingFormPane').style.display = 'block';
+      document.getElementById('bookingSuccessPane').style.display = 'none';
       closeModal('bookingModal');
     }
 
-    // Default Tomorrow
-    const tm = new Date(); tm.setDate(tm.getDate() + 1);
-    document.getElementById('modalDate').value = tm.toISOString().split('T')[0];
+    // Default Tomorrow Date
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    document.getElementById('bookingDateField').value = d.toISOString().split('T')[0];
   </script>
 </body>
 </html>
