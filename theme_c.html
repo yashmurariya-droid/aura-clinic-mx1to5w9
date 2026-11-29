@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vance Academic Medical Institute | Luxury Concierge Medicine & Medical Suites</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              DEFAULT: '#FFFFFF',
+              card: '#10141B',
+              surface: '#151B24',
+              border: 'rgba(212, 175, 55, 0.15)'
+            },
+            gold: {
+              DEFAULT: '#C9A96E',
+              light: '#E6D3B1',
+              dark: '#9E8047',
+              surface: 'rgba(201, 169, 110, 0.08)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5CD 0%, #C9A96E 50%, #9E8047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .luxury-card {
+      background: #10141B;
+      border: 1px solid rgba(201, 169, 110, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .luxury-card:hover {
+      border-color: rgba(201, 169, 110, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(201, 169, 110, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-black">
+
+  <!-- Minimal Concierge Ticker -->
+  <aside aria-label="Concierge Ticker" class="bg-[#050709] border-b border-white/[0.06] text-xs py-2.5 px-6 text-slate-400">
+    <div class="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-2 text-[11px] tracking-wider uppercase">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span class="text-white font-medium">Mayfair & Harley Street Private Chambers Active</span>
+        <span class="text-slate-600 hidden sm:inline">•</span>
+        <span class="text-slate-400 hidden sm:inline">Physician House Calls & Air Ambulance on Standby</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span>VIP Desk: +44 (0)20 7946 0912</span>
+        <button onclick="openModal('portalModal')" class="text-gold hover:text-white font-medium underline underline-offset-4">Member Vault & Staff EMR</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Luxury Floating Header -->
+  <header class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center font-serif text-2xl text-gold">
+          A
+        </div>
+        <div>
+          <div class="font-serif text-2xl tracking-wide text-white leading-none">VANCE</div>
+          <div class="text-[9px] uppercase tracking-[0.25em] text-gold/80 font-semibold mt-1">Private Medical Club</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs font-medium tracking-[0.15em] text-slate-300 uppercase">
+        <a href="#suites" class="hover:text-gold transition">Private Suites</a>
+        <a href="#membership" class="hover:text-gold transition">Memberships</a>
+        <a href="#physicians" class="hover:text-gold transition">Fellows</a>
+        <a href="#outcomes" class="hover:text-gold transition">Clinical Outcomes</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button onclick="openModal('portalModal')" class="text-xs tracking-wider uppercase font-semibold text-slate-300 hover:text-white transition">
+          Sign In
+        </button>
+        <button onclick="openModal('bookingModal')" class="px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-black bg-gradient-to-r from-[#F3E5CD] via-[#C9A96E] to-[#B39054] rounded-full hover:brightness-110 shadow-lg shadow-gold/10 transition">
+          Request Membership
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Quiet Luxury & High-Converting Value -->
+  <section class="py-24 md:py-32 border-b border-white/[0.06] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-[11px] font-semibold text-gold tracking-widest uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          By Application Only • Strictly Capped at 500 Families
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl lg:text-[72px] font-serif text-white leading-[1.05] tracking-tight font-normal">
+          Unrivaled medical access, practiced as a <span class="gold-gradient-text italic">private art.</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-xl">
+          Healthcare designed around your life, not hospital waiting rooms. Immediate same-day appointments, 24/7 direct physician communication, and annual 360° full-body longevity diagnostics.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="openModal('bookingModal')" class="px-8 py-4 bg-gradient-to-r from-[#F3E5CD] via-[#C9A96E] to-[#B39054] text-black font-bold text-xs tracking-widest uppercase rounded-full shadow-xl hover:brightness-110 transition">
+            Apply for Concierge Membership &rarr;
+          </button>
+          <button onclick="openModal('portalModal')" class="px-7 py-4 border border-white/20 text-white font-medium text-xs tracking-wider uppercase rounded-full hover:bg-white/5 transition">
+            Member Vault Portal
+          </button>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="pt-10 grid grid-cols-3 gap-8 border-t border-white/[0.08] max-w-lg">
+          <div>
+            <div class="text-3xl font-serif text-gold">Zero</div>
+            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Waiting Room Time</div>
+          </div>
+          <div>
+            <div class="text-3xl font-serif text-gold">24 / 7</div>
+            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Direct Attending Doctor Line</div>
+          </div>
+          <div>
+            <div class="text-3xl font-serif text-gold">100%</div>
+            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Private Hospital Priority</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Visual Concierge Pass Card -->
+      <div class="lg:col-span-5">
+        <div class="luxury-card rounded-3xl p-8 space-y-6 relative overflow-hidden">
+          <div class="flex justify-between items-start border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="text-[10px] tracking-[0.2em] uppercase font-bold text-gold">VANCE Health Club</span>
+              <h3 class="text-2xl font-serif text-white mt-1">Private Consultation Pass</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full border border-gold/30 bg-gold/10 flex items-center justify-center text-gold text-xs font-serif">
+              VIP
+            </div>
+          </div>
+
+          <div class="space-y-4 text-xs text-slate-300">
+            <div class="flex justify-between py-2 border-b border-white/[0.04]">
+              <span class="text-slate-500">Chamber Location:</span>
+              <span class="font-medium text-white">Harley Street Suite 04 (Mayfair Wing)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-white/[0.04]">
+              <span class="text-slate-500">Attending Fellow:</span>
+              <span class="font-medium text-gold">Dr. Alistair Vance, FRCP (Cardiology)</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-white/[0.04]">
+              <span class="text-slate-500">Consultation Duration:</span>
+              <span class="font-medium text-white">45–60 Minutes (Unhurried)</span>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="text-slate-500">Amenities Included:</span>
+              <span class="font-medium text-white">Valet, Recovery Suite, Private Lab</span>
+            </div>
+          </div>
+
+          <button onclick="openModal('bookingModal')" class="w-full py-3.5 bg-gradient-to-r from-[#F3E5CD] via-[#C9A96E] to-[#B39054] text-black text-xs font-bold tracking-widest uppercase rounded-xl hover:brightness-110 transition shadow-lg">
+            Reserve Suite Consultation &rarr;
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Concierge Membership Tiers (The High-Ticket Closer) -->
+  <section class="py-24 border-b border-white/[0.06] bg-[#0C1016]" id="membership">
+    <div class="max-w-7xl mx-auto px-6 space-y-16">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold text-gold tracking-[0.2em] uppercase">Private Medical Retainers</span>
+        <h2 class="text-4xl md:text-5xl font-serif text-white font-normal">Curated Care Memberships</h2>
+        <p class="text-sm text-slate-400 font-light">Eliminate bureaucracy. Direct, continuous physician access for individuals and private families.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Tier 1 -->
+        <div class="luxury-card rounded-3xl p-8 space-y-6">
+          <div class="space-y-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Individual Retainer</span>
+            <h3 class="text-3xl font-serif text-white">Premier Executive</h3>
+            <div class="text-3xl font-serif text-gold pt-2">£350 <span class="text-xs font-sans text-slate-500">/ month</span></div>
+          </div>
+          <ul class="space-y-3 text-xs text-slate-300 border-t border-white/[0.08] pt-6">
+            <li class="flex items-center gap-2.5">✓ Unlimited same-day in-person consultations</li>
+            <li class="flex items-center gap-2.5">✓ 24/7 direct encrypted messaging with your doctor</li>
+            <li class="flex items-center gap-2.5">✓ Annual 48-biomarker comprehensive metabolic screen</li>
+            <li class="flex items-center gap-2.5">✓ Dedicated clinic parking & private check-in</li>
+          </ul>
+          <button onclick="openModal('bookingModal')" class="w-full py-3 border border-white/20 text-white rounded-xl text-xs font-semibold tracking-wider uppercase hover:bg-white/5 transition">
+            Apply for Premier
+          </button>
+        </div>
+
+        <!-- Tier 2 (Featured Gold) -->
+        <div class="luxury-card rounded-3xl p-8 space-y-6 relative border-gold shadow-2xl shadow-gold/10">
+          <div class="absolute -top-3 left-8 px-3 py-1 bg-gold text-black text-[10px] font-bold uppercase tracking-widest rounded-full">
+            Most Selected
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] font-bold text-gold uppercase tracking-widest">Full Family Office</span>
+            <h3 class="text-3xl font-serif text-white">Sovereign Family</h3>
+            <div class="text-3xl font-serif text-gold pt-2">£750 <span class="text-xs font-sans text-slate-500">/ month</span></div>
+          </div>
+          <ul class="space-y-3 text-xs text-slate-200 border-t border-white/[0.08] pt-6">
+            <li class="flex items-center gap-2.5">✓ Full coverage for Primary Member, Spouse & Children</li>
+            <li class="flex items-center gap-2.5">✓ On-demand home & office physician house calls</li>
+            <li class="flex items-center gap-2.5">✓ Priority emergency hospital admission privileges</li>
+            <li class="flex items-center gap-2.5">✓ Full-body preventive MRI & cardiovascular screening</li>
+            <li class="flex items-center gap-2.5">✓ International travel medical evacuation support</li>
+          </ul>
+          <button onclick="openModal('bookingModal')" class="w-full py-3.5 bg-gradient-to-r from-[#F3E5CD] via-[#C9A96E] to-[#B39054] text-black rounded-xl text-xs font-bold tracking-widest uppercase hover:brightness-110 transition shadow-lg">
+            Apply for Sovereign
+          </button>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="luxury-card rounded-3xl p-8 space-y-6">
+          <div class="space-y-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Longevity Suite</span>
+            <h3 class="text-3xl font-serif text-white">VANCE Longevity OS</h3>
+            <div class="text-3xl font-serif text-gold pt-2">£1,200 <span class="text-xs font-sans text-slate-500">/ month</span></div>
+          </div>
+          <ul class="space-y-3 text-xs text-slate-300 border-t border-white/[0.08] pt-6">
+            <li class="flex items-center gap-2.5">✓ Continuous biological age & epigenetic tracking</li>
+            <li class="flex items-center gap-2.5">✓ Continuous glucose & VO2 max performance telemetry</li>
+            <li class="flex items-center gap-2.5">✓ Dedicated longevity physician & nutrition concierge</li>
+            <li class="flex items-center gap-2.5">✓ Private suite access at London & Zurich facilities</li>
+          </ul>
+          <button onclick="openModal('bookingModal')" class="w-full py-3 border border-white/20 text-white rounded-xl text-xs font-semibold tracking-wider uppercase hover:bg-white/5 transition">
+            Apply for Longevity
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Consulting Fellows (Senior Specialists) -->
+  <section class="py-24 border-b border-white/[0.06] bg-[#FFFFFF]" id="physicians">
+    <div class="max-w-7xl mx-auto px-6 space-y-16">
+      <div class="flex justify-between items-end flex-wrap gap-4">
+        <div>
+          <span class="text-xs font-bold text-gold tracking-[0.2em] uppercase">Attending Faculty</span>
+          <h2 class="text-4xl font-serif text-white mt-1">Distinguished Medical Fellows</h2>
+        </div>
+        <div class="text-xs text-slate-400 border border-white/10 px-4 py-2 rounded-full">
+          Consultants holding senior chair appointments across London teaching hospitals
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="luxury-card rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Vance" class="w-full h-64 object-cover object-top">
+          <div class="p-6 space-y-3">
+            <span class="text-[10px] font-bold text-gold tracking-widest uppercase">Cardiovascular Fellow</span>
+            <h3 class="text-2xl font-serif text-white">Dr. Alistair Vance</h3>
+            <div class="text-xs text-slate-400">MD, FRCP • Former Chair of Clinical Cardiology</div>
+            <p class="text-xs text-slate-400 leading-relaxed pt-1">Renowned authority on coronary calcium regression, advanced lipid therapy, and arterial longevity.</p>
+            <div class="pt-4 border-t border-white/[0.08] flex justify-between items-center text-xs">
+              <span class="text-gold font-medium">Chamber 01 Active</span>
+              <button onclick="openModal('bookingModal')" class="text-white hover:text-gold font-semibold underline">Consult &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="luxury-card rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1594824813501-48995a633391?auto=format&fit=crop&w=700&q=80" alt="Dr. Rostova" class="w-full h-64 object-cover object-top">
+          <div class="p-6 space-y-3">
+            <span class="text-[10px] font-bold text-gold tracking-widest uppercase">Endocrine & Longevity Fellow</span>
+            <h3 class="text-2xl font-serif text-white">Dr. Elena Rostova</h3>
+            <div class="text-xs text-slate-400">MRCP, MD • Specialist in Metabolic Precision</div>
+            <p class="text-xs text-slate-400 leading-relaxed pt-1">Pioneer in biological age deceleration, hormone optimization, and clinical metabolic reprogramming.</p>
+            <div class="pt-4 border-t border-white/[0.08] flex justify-between items-center text-xs">
+              <span class="text-gold font-medium">Chamber 02 Active</span>
+              <button onclick="openModal('bookingModal')" class="text-white hover:text-gold font-semibold underline">Consult &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="luxury-card rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Keller" class="w-full h-64 object-cover object-top">
+          <div class="p-6 space-y-3">
+            <span class="text-[10px] font-bold text-gold tracking-widest uppercase">Orthopedic & Spine Fellow</span>
+            <h3 class="text-2xl font-serif text-white">Dr. Marcus Keller</h3>
+            <div class="text-xs text-slate-400">FRCS (Orth) • Senior Reconstructive Surgeon</div>
+            <p class="text-xs text-slate-400 leading-relaxed pt-1">International consultant in regenerative joint therapies, ultrasound-guided procedures, and spine health.</p>
+            <div class="pt-4 border-t border-white/[0.08] flex justify-between items-center text-xs">
+              <span class="text-gold font-medium">Chamber 03 Active</span>
+              <button onclick="openModal('bookingModal')" class="text-white hover:text-gold font-semibold underline">Consult &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Minimal Footer -->
+  <footer class="bg-[#050709] border-t border-white/[0.06] text-xs text-slate-500 py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-full border border-gold/40 text-gold flex items-center justify-center font-serif text-sm">A</div>
+        <span class="font-serif text-base text-white">Vance Academic Medical Institute</span>
+        <span class="text-slate-600">• 32 Harley Street, Mayfair Wing, London W1 • © 2025</span>
+      </div>
+      <div class="flex gap-6 text-[11px] uppercase tracking-wider text-slate-400">
+        <button onclick="openModal('portalModal')" class="hover:text-gold transition">Doctor EMR</button>
+        <button onclick="openModal('portalModal')" class="hover:text-gold transition">Butler Reception Desk</button>
+        <button onclick="openModal('portalModal')" class="hover:text-gold transition">Member Health Vault</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- BOOKING & MEMBERSHIP APPLICATION MODAL -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-lg w-full p-8 relative">
+      <button onclick="closeModal('bookingModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      
+      <div id="bookingPane" class="space-y-5">
+        <div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest">Private Membership & Booking</span>
+          <h3 class="text-3xl font-serif text-white mt-1">Reserve Your Chamber</h3>
+        </div>
+
+        <form onsubmit="handleLuxuryBooking(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-medium text-slate-300 mb-1">Consulting Fellow</label>
+            <select id="luxDoc" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-gold">
+              <option>Dr. Alistair Vance (Cardiovascular Fellow • Chamber 01)</option>
+              <option>Dr. Elena Rostova (Endocrine & Longevity • Chamber 02)</option>
+              <option>Dr. Marcus Keller (Orthopedics & Spine • Chamber 03)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Preferred Date</label>
+              <input type="date" required id="luxDate" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Chamber Slot</label>
+              <select class="w-full bg-[#151B24] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-gold">
+                <option>10:00 AM (Morning VIP Slot)</option>
+                <option>11:30 AM (Executive Slot)</option>
+                <option>02:15 PM (Afternoon Slot)</option>
+                <option>04:30 PM (Private Twilight)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Applicant Name</label>
+              <input type="text" required placeholder="Full Name" id="luxName" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-3 text-white">
+            </div>
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Private Telephone</label>
+              <input type="tel" required placeholder="+44 7..." class="w-full bg-[#151B24] border border-white/10 rounded-xl p-3 text-white">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-gradient-to-r from-[#F3E5CD] via-[#C9A96E] to-[#B39054] text-black font-bold tracking-widest uppercase text-xs rounded-xl shadow-lg hover:brightness-110 transition mt-2">
+            Confirm & Issue Chamber Token &rarr;
+          </button>
+        </form>
+      </div>
+
+      <div id="bookingDone" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 rounded-full border border-gold/40 text-gold flex items-center justify-center font-serif text-2xl mx-auto">✓</div>
+        <h4 class="font-serif text-3xl text-white">Reservation Confirmed</h4>
+        <div class="bg-[#151B24] p-5 rounded-2xl border border-gold/20 text-left text-xs space-y-2 text-slate-300">
+          <div><strong class="text-gold">VIP Chamber Pass:</strong> <span class="text-white font-bold">#VANCE-VIP-901</span></div>
+          <div><strong class="text-slate-400">Attending Fellow:</strong> <span id="doneDocLux" class="text-white">Dr. Alistair Vance</span></div>
+          <div><strong class="text-slate-400">Patient:</strong> <span id="doneNameLux" class="text-white">Eleanor Vance</span></div>
+          <div><strong class="text-slate-400">Suite Address:</strong> 32 Harley Street, Mayfair Wing, Suite 04</div>
+        </div>
+        <button onclick="closeModal('bookingModal')" class="px-6 py-2.5 bg-gold text-black font-bold text-xs rounded-full uppercase tracking-wider">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLINICAL PORTALS (DOCTOR EMR, BUTLER DESK, MEMBER VAULT) -->
+  <div id="portalModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-8 relative text-xs">
+      <button onclick="closeModal('portalModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      
+      <div class="border-b border-white/[0.08] pb-4 mb-5">
+        <span class="text-[10px] font-bold text-gold uppercase tracking-widest">VANCE Operating System</span>
+        <h3 class="text-2xl font-serif text-white mt-1">Private Medical Portal</h3>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1 bg-[#151B24] p-1 rounded-xl mb-5 font-medium text-slate-400">
+        <button id="pDoc" onclick="switchPort('doc')" class="py-2 rounded-lg bg-gold text-black font-bold shadow">Fellow EMR</button>
+        <button id="pDesk" onclick="switchPort('desk')" class="py-2 rounded-lg hover:text-white">Concierge Desk</button>
+        <button id="pVault" onclick="switchPort('vault')" class="py-2 rounded-lg hover:text-white">Member Vault</button>
+      </div>
+
+      <div id="formDoc" class="space-y-3.5">
+        <div class="p-3 bg-gold/10 border border-gold/20 rounded-xl text-gold text-[11px]">
+          👨‍⚕️ <strong>Consultant Console:</strong> Chamber 01 active. Access VIP member histories and digital e-prescriptions.
+        </div>
+        <input type="text" value="GMC-VIP-7491" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-2.5 text-white">
+        <button onclick="authPort('Fellow')" class="w-full py-3 bg-gold text-black font-bold rounded-xl uppercase tracking-wider text-xs">Sign In to Fellow Console</button>
+      </div>
+
+      <div id="formDesk" class="space-y-3.5 hidden">
+        <div class="p-3 bg-gold/10 border border-gold/20 rounded-xl text-gold text-[11px]">
+          📋 <strong>Concierge Desk Terminal:</strong> VIP arrival triage, private valet check-in, and chamber token dispatch.
+        </div>
+        <input type="text" value="MAYFAIR-DESK-01" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-2.5 text-white">
+        <button onclick="authPort('Concierge')" class="w-full py-3 bg-gold text-black font-bold rounded-xl uppercase tracking-wider text-xs">Open Concierge Terminal</button>
+      </div>
+
+      <div id="formVault" class="space-y-3.5 hidden">
+        <div class="p-3 bg-gold/10 border border-gold/20 rounded-xl text-gold text-[11px]">
+          🔒 <strong>Encrypted Health Vault:</strong> Full-body MRI scans, biological age telemetry, and private physician chat.
+        </div>
+        <input type="text" placeholder="Member Key or Mobile" class="w-full bg-[#151B24] border border-white/10 rounded-xl p-2.5 text-white">
+        <button onclick="authPort('Member')" class="w-full py-3 bg-gold text-black font-bold rounded-xl uppercase tracking-wider text-xs">Unlock Health Vault</button>
+      </div>
+
+      <div id="portResult" class="hidden mt-4 p-4 bg-[#151B24] rounded-xl border border-gold/20 text-slate-300"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function switchPort(role) {
+      ['doc', 'desk', 'vault'].forEach(r => {
+        document.getElementById(`p${capitalize(r)}`).className = r === role ? "py-2 rounded-lg bg-gold text-black font-bold shadow" : "py-2 rounded-lg hover:text-white";
+        document.getElementById(`form${capitalize(r)}`).classList.toggle('hidden', r !== role);
+      });
+      document.getElementById('portResult').classList.add('hidden');
+    }
+    function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    function authPort(role) {
+      const res = document.getElementById('portResult');
+      res.classList.remove('hidden');
+      if (role === 'Fellow') {
+        res.innerHTML = "<strong class='text-gold'>✓ Fellow EMR Unlocked: Dr. Alistair Vance</strong><div class='mt-1 text-slate-400'>Chamber 01 active. 6 VIP members scheduled today. Private telemetry live.</div>";
+      } else if (role === 'Concierge') {
+        res.innerHTML = "<strong class='text-gold'>✓ Concierge Reception Terminal Online</strong><div class='mt-1 text-slate-400'>Mayfair wing ready. Valet priority active. 2 VIP suites prepared.</div>";
+      } else {
+        res.innerHTML = "<strong class='text-gold'>✓ Member Health Vault Unlocked</strong><div class='mt-1 text-slate-400'>Full-body Longevity Scan report (Nov 2026) verified. Direct doctor line active.</div>";
+      }
+    }
+
+    function handleLuxuryBooking(e) {
+      e.preventDefault();
+      document.getElementById('doneDocLux').textContent = document.getElementById('luxDoc').value.split('(')[0];
+      document.getElementById('doneNameLux').textContent = document.getElementById('luxName').value;
+      document.getElementById('bookingPane').classList.add('hidden');
+      document.getElementById('bookingDone').classList.remove('hidden');
+    }
+
+    const tom = new Date(); tom.setDate(tom.getDate() + 1);
+    document.getElementById('luxDate').value = tom.toISOString().split('T')[0];
+  </script>
+</body>
+</html>
